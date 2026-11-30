@@ -16,6 +16,8 @@ from configuracoes import (
 class Cao:
     def __init__(self):
         self.caminho_imagem = CAMINHO_IMAGEM_CAO
+        if not self.caminho_imagem.exists():
+            self.caminho_imagem = self.caminho_imagem.with_name("images.jpeg")
         self.tamanho = TAMANHO_CAO
         self.imagem = pygame.image.load(str(self.caminho_imagem))
         self.imagem = pygame.transform.scale(self.imagem, self.tamanho)

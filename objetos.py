@@ -1,43 +1,45 @@
-# Pessoa 2: dados dos ossos.
+"""Carregamento e comportamento dos itens coletáveis."""
+
+import pygame
 
 from configuracoes import (
+    CAMINHO_IMAGEM_BOLA,
+    CAMINHO_IMAGEM_COLEIRA,
+    CAMINHO_IMAGEM_COMIDA,
     CAMINHO_IMAGEM_OSSO,
-    CAMINHO_IMAGEM_BOLINHA_TENIS,
-    CAMINHO_IMAGEM_SACO_RACAO,
-    POSICOES_BOLINHAS_TENIS,
-    POSICOES_SACOS_RACAO,
-    TAMANHO_BOLINHA_TENIS,
-    TAMANHO_SACO_RACAO,
+    POSICOES_BOLAS,
+    POSICOES_COLEIRAS,
+    POSICOES_COMIDAS,
     POSICOES_OSSOS,
+    TAMANHO_BOLA,
+    TAMANHO_COLEIRA,
+    TAMANHO_COMIDA,
     TAMANHO_OSSO,
 )
 
-# A mesma imagem estática poderá ser compartilhada pelos três ossos.
-caminho_imagem = CAMINHO_IMAGEM_OSSO
-imagem = None
-tamanho = TAMANHO_OSSO
-posicoes_iniciais = POSICOES_OSSOS
 
-# Dados iniciais de um osso; não representam três instâncias já criadas.
-tipo = "osso"
-posicao = None
-rect = None
-coletado = False
+class ItemColetavel:
+    def __init__(self, tipo, caminho_imagem, posicao, tamanho):
+        self.tipo = tipo
+        self.coletado = False
+        imagem = pygame.image.load(str(caminho_imagem)).convert_alpha()
+        self.imagem = pygame.transform.scale(imagem, tamanho)
+        self.rect = self.imagem.get_rect(topleft=posicao)
 
-caminho_imagem_bolinha_tenis = CAMINHO_IMAGEM_BOLINHA_TENIS
-imagem_bolinha_tenis = None
-tamanho_bolinha_tenis = TAMANHO_BOLINHA_TENIS
-posicoes_iniciais_bolinhas_tenis = POSICOES_BOLINHAS_TENIS
-tipo_bolinha_tenis = "bolinha_tenis"
-posicao_bolinha_tenis = None
-rect_bolinha_tenis = None
-bolinha_tenis_coletada = False
+    def desenhar(self, tela):
+        if not self.coletado:
+            tela.blit(self.imagem, self.rect)
 
-caminho_imagem_saco_racao = CAMINHO_IMAGEM_SACO_RACAO
-imagem_saco_racao = None
-tamanho_saco_racao = TAMANHO_SACO_RACAO
-posicoes_iniciais_sacos_racao = POSICOES_SACOS_RACAO
-tipo_saco_racao = "saco_racao"
-posicao_saco_racao = None
-rect_saco_racao = None
-saco_racao_coletado = False
+
+def criar_itens():
+    configuracoes_itens = (
+        ("osso", CAMINHO_IMAGEM_OSSO, POSICOES_OSSOS, TAMANHO_OSSO),
+        ("bola", CAMINHO_IMAGEM_BOLA, POSICOES_BOLAS, TAMANHO_BOLA),
+        ("coleira", CAMINHO_IMAGEM_COLEIRA, POSICOES_COLEIRAS, TAMANHO_COLEIRA),
+        ("comida", CAMINHO_IMAGEM_COMIDA, POSICOES_COMIDAS, TAMANHO_COMIDA),
+    )
+    return [
+        ItemColetavel(tipo, caminho, posicao, tamanho)
+        for tipo, caminho, posicoes, tamanho in configuracoes_itens
+        for posicao in posicoes
+    ]
