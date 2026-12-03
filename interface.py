@@ -35,7 +35,9 @@ class Interface:
         self.posicao_inicial_contadores = (20, 12)
         self.espacamento_contadores = 24
         self.posicao_instrucoes = (20, 46)
-        self.centro_mensagem_vitoria = (LARGURA_TELA // 2, ALTURA_TELA // 2)
+
+        # Para a pessoa poder jogar denovo dps de ganhar
+        self.centro_mensagem_vitoria = (LARGURA_TELA // 2, 265)
         self.superficies_contadores = []
         self.superficie_instrucoes = self.fonte_texto.render(
             self.texto_instrucoes, True, COR_TEXTO
@@ -46,6 +48,18 @@ class Interface:
         self.rect_vitoria = self.superficie_vitoria.get_rect(
             center=self.centro_mensagem_vitoria
         )
+
+        self.rect_card_vitoria = pygame.Rect(0, 0, 380, 180)
+        self.rect_card_vitoria.center = (LARGURA_TELA // 2, ALTURA_TELA // 2)
+        self.rect_botao_reiniciar = pygame.Rect(0, 0, 260, 56)
+        self.rect_botao_reiniciar.center = (LARGURA_TELA // 2, 340)
+        self.superficie_botao_reiniciar = self.fonte_vitoria.render(
+            "Jogar de novo", True, COR_PAINEL
+        )
+        self.rect_texto_reiniciar = self.superficie_botao_reiniciar.get_rect(
+            center=self.rect_botao_reiniciar.center
+        )
+
         self.rect_card_menu = pygame.Rect(0, 0, 500, 300)
         self.rect_card_menu.center = (LARGURA_TELA // 2, ALTURA_TELA // 2)
         self.superficie_titulo = self.fonte_titulo.render(
@@ -87,6 +101,9 @@ class Interface:
     def clicou_jogar(self, posicao_mouse):
         return self.rect_botao_jogar.collidepoint(posicao_mouse)
 
+    def clicou_reiniciar(self, posicao_mouse):
+        return self.rect_botao_reiniciar.collidepoint(posicao_mouse)
+
     # Atualizar contador, recebe os dicionarios e renderiza o texto de cada item e calcula a posição X de cada um lado a lado
 
     def atualizar_contadores(self, quantidades_coletadas, quantidades_necessarias):
@@ -109,9 +126,20 @@ class Interface:
         tela.blit(self.superficie_botao_jogar, self.rect_texto_jogar)
         tela.blit(self.superficie_dica_menu, self.rect_dica_menu)
 
+    def desenhar_vitoria(self, tela):
+        pygame.draw.rect(tela, COR_PAINEL, self.rect_card_vitoria, border_radius=16)
+        tela.blit(self.superficie_vitoria, self.rect_vitoria)
+        pygame.draw.rect(tela, COR_VITORIA, self.rect_botao_reiniciar, border_radius=12)
+        tela.blit(self.superficie_botao_reiniciar, self.rect_texto_reiniciar)
+
     # Desenha o fundo do painel superior todo os contadores a frase de introdução e quando estado = ESTADO_VITORIA a mensagem fica centralizada "Você venceu!"
 
+
     def desenhar(self, tela, estado):
+        if estado == ESTADO_MENU:
+            self.desenhar_menu(tela)
+            return
+
         pygame.draw.rect(tela, COR_PAINEL, self.rect_painel)
 
         for superficie, posicao in self.superficies_contadores:
@@ -120,4 +148,5 @@ class Interface:
         tela.blit(self.superficie_instrucoes, self.posicao_instrucoes)
 
         if estado == ESTADO_VITORIA:
-            tela.blit(self.superficie_vitoria, self.rect_vitoria)
+            self.desenhar_vitoria(tela)
+

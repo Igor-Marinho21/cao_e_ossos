@@ -62,6 +62,28 @@ def main():
                 ):
                     estado = ESTADO_JOGANDO
 
+            elif estado == ESTADO_VITORIA:
+                clicou_botao = (
+                    evento.type == pygame.MOUSEBUTTONDOWN
+                    and evento.button == 1
+                    and interface.clicou_reiniciar(evento.pos)
+                )
+                apertou_tecla = evento.type == pygame.KEYDOWN and evento.key in (
+                    pygame.K_RETURN,
+                    pygame.K_SPACE,
+                )
+                if clicou_botao or apertou_tecla:
+                    cao = Cao()
+                    for item in itens:
+                        item.coletado = False
+                    for tipo in quantidades_coletadas:
+                        quantidades_coletadas[tipo] = 0
+                    interface.atualizar_contadores(
+                        quantidades_coletadas, quantidades_necessarias
+                    )
+                    estado = ESTADO_JOGANDO
+
+
         dt = relogio.tick(FPS) / 1000
         if estado == ESTADO_JOGANDO:
             cao.atualizar(pygame.key.get_pressed(), dt)
