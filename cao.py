@@ -7,6 +7,7 @@ from configuracoes import (
     ALTURA_TELA,
     LARGURA_TELA,
     CAMINHO_IMAGEM_CAO,
+    CAMINHO_IMAGEM_CAO_ANDANDO,
     POSICAO_INICIAL_CAO,
     TAMANHO_CAO,
     VELOCIDADE_CAO,
@@ -15,12 +16,14 @@ from configuracoes import (
 
 class Cao:
     def __init__(self):
-        self.caminho_imagem = CAMINHO_IMAGEM_CAO
-        if not self.caminho_imagem.exists():
-            self.caminho_imagem = self.caminho_imagem.with_name("images.jpeg")
         self.tamanho = TAMANHO_CAO
-        self.imagem = pygame.image.load(str(self.caminho_imagem))
-        self.imagem = pygame.transform.scale(self.imagem, self.tamanho)
+        parado = pygame.image.load(str(CAMINHO_IMAGEM_CAO)).convert_alpha()
+        andando = pygame.image.load(str(CAMINHO_IMAGEM_CAO_ANDANDO)).convert_alpha()
+        self.quadros = [
+            pygame.transform.scale(parado, self.tamanho),
+            pygame.transform.scale(andando, self.tamanho),
+        ]
+        self.imagem = self.quadros[0]
 
         # Posição pelo canto superior esquerdo, em pixels.
         self.posicao = pygame.Vector2(POSICAO_INICIAL_CAO)
@@ -31,12 +34,17 @@ class Cao:
         self.direcao_x = 0
         self.direcao_y = 0
 
+        # Controle da animação.
+        self.olhando_esquerda = False
+        self.tempo_animacao = 0.0
+
     def atualizar(self, teclas, dt):
         self.direcao_x = int(teclas[pygame.K_RIGHT]) - int(teclas[pygame.K_LEFT])
         self.direcao_y = int(teclas[pygame.K_DOWN]) - int(teclas[pygame.K_UP])
 
         direcao = pygame.Vector2(self.direcao_x, self.direcao_y)
-        if direcao.length_squared() > 0:
+        andando = direcao.length_squared() > 0
+        if andando:
             direcao = direcao.normalize()
 
         self.posicao += direcao * self.velocidade * dt
@@ -45,6 +53,25 @@ class Cao:
             ALTURA_PAINEL, min(self.posicao.y, ALTURA_TELA - self.rect.height)
         )
         self.rect.topleft = (round(self.posicao.x), round(self.posicao.y))
+
+        # Vira para o lado em que está andando.
+        if self.direcao_x < 0:
+            self.olhando_esquerda = True
+        elif self.direcao_x > 0:
+            self.olhando_esquerda = False
+
+        # Alterna entre parado e andando enquanto se move.
+        if andando:
+            self.tempo_animacao += dt
+            indice = int(self.tempo_animacao * 8) % 2
+        else:
+            self.tempo_animacao = 0.0
+            indice = 0
+
+        imagem = self.quadros[indice]
+        if self.olhando_esquerda:
+            imagem = pygame.transform.flip(imagem, True, False)
+        self.imagem = imagem
 
     def desenhar(self, tela):
         tela.blit(self.imagem, self.rect)
