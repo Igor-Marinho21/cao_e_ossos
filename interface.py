@@ -1,40 +1,123 @@
 # Pessoa 4: textos, posições da interface e áudio.
+import pygame
 
 from configuracoes import (
+    ALTURA_PAINEL,
+    ALTURA_TELA,
     CAMINHO_SOM_LATIDO,
+    COR_PAINEL,
+    COR_TEXTO,
+    COR_VITORIA,
+    ESTADO_MENU,
+    ESTADO_VITORIA,
+    LARGURA_TELA,
     NOME_FONTE,
     TAMANHO_FONTE_TEXTO,
     TAMANHO_FONTE_VITORIA,
+    TITULO_JANELA,
     VOLUME_LATIDO,
 )
 
-# Fontes e textos renderizados: serão criados na implementação.
-nome_fonte = NOME_FONTE
-tamanho_fonte_texto = TAMANHO_FONTE_TEXTO
-tamanho_fonte_vitoria = TAMANHO_FONTE_VITORIA
-fonte_texto = None
-fonte_vitoria = None
-superficie_contador = None
-superficie_contador_bolinhas_tenis = None
-superficie_contador_sacos_racao = None
-superficie_instrucoes = None
-superficie_vitoria = None
+class Interface:
+    def __init__(self):
+        self.rect_painel = pygame.Rect(0, 0, LARGURA_TELA, ALTURA_PAINEL)
+        self.fonte_texto = pygame.font.Font(NOME_FONTE, TAMANHO_FONTE_TEXTO)
+        self.fonte_vitoria = pygame.font.Font(NOME_FONTE, TAMANHO_FONTE_VITORIA)
+        self.fonte_titulo = pygame.font.Font(NOME_FONTE, 56)
+        self.rotulos = (
+            ("Osso", "osso"),
+            ("Bola", "bola"),
+            ("Coleira", "coleira"),
+            ("Comida", "comida"),
+        )
+        self.texto_instrucoes = "Use as setas para coletar tudo e depois entre na casinha."
+        self.texto_vitoria = "Você venceu!"
+        self.posicao_inicial_contadores = (20, 12)
+        self.espacamento_contadores = 24
+        self.posicao_instrucoes = (20, 46)
+        self.centro_mensagem_vitoria = (LARGURA_TELA // 2, ALTURA_TELA // 2)
+        self.superficies_contadores = []
+        self.superficie_instrucoes = self.fonte_texto.render(
+            self.texto_instrucoes, True, COR_TEXTO
+        )
+        self.superficie_vitoria = self.fonte_vitoria.render(
+            self.texto_vitoria, True, COR_VITORIA
+        )
+        self.rect_vitoria = self.superficie_vitoria.get_rect(
+            center=self.centro_mensagem_vitoria
+        )
+        self.rect_card_menu = pygame.Rect(0, 0, 500, 300)
+        self.rect_card_menu.center = (LARGURA_TELA // 2, ALTURA_TELA // 2)
+        self.superficie_titulo = self.fonte_titulo.render(
+            TITULO_JANELA, True, COR_VITORIA
+        )
+        self.rect_titulo = self.superficie_titulo.get_rect(
+            center=(LARGURA_TELA // 2, 215)
+        )
+        self.rect_botao_jogar = pygame.Rect(0, 0, 220, 56)
+        self.rect_botao_jogar.center = (LARGURA_TELA // 2, 305)
+        self.superficie_botao_jogar = self.fonte_vitoria.render(
+            "Jogar", True, COR_PAINEL
+        )
+        self.rect_texto_jogar = self.superficie_botao_jogar.get_rect(
+            center=self.rect_botao_jogar.center
+        )
+        self.superficie_dica_menu = self.fonte_texto.render(
+            "Clique em Jogar ou aperte ENTER para começar", True, COR_TEXTO
+        )
+        self.rect_dica_menu = self.superficie_dica_menu.get_rect(
+            center=(LARGURA_TELA // 2, 390)
+        )
+        self.caminho_som_latido = CAMINHO_SOM_LATIDO
+        self.volume_latido = VOLUME_LATIDO
+        self.som_latido = None
+        self.carregar_som()
 
-# Modelo de texto; os campos serão preenchidos com os dados da partida.
-texto_contador = "Ossos: {coletados}/{total}"
-texto_contador_bolinhas_tenis = "Bolinhas: {coletados}/{total}"
-texto_contador_sacos_racao = "Sacos de ração: {coletados}/{total}"
-texto_instrucoes = "Use as setas. Pegue todos os itens e vá para a casinha!"
-texto_vitoria = "Você venceu!"
+    # Verifica Mixer no Pygame se está iniciando com o arquivo latido.wav (ainda vou colocar o asset) -> Fiz pra nao travar se nao existir
 
-# Posições dos textos em pixels. Vitória usa alinhamento pelo centro.
-posicao_contador = (20, 12)
-posicao_contador_bolinhas_tenis = (250, 12)
-posicao_contador_sacos_racao = (470, 12)
-posicao_instrucoes = (20, 44)
-centro_mensagem_vitoria = (400, 300)
+    def carregar_som(self):
+        if pygame.mixer.get_init() and self.caminho_som_latido.exists():
+            self.som_latido = pygame.mixer.Sound(str(self.caminho_som_latido))
+            self.som_latido.set_volume(self.volume_latido)
 
-# O som será carregado uma vez e acionado a cada coleta, futuramente.
-caminho_som_latido = CAMINHO_SOM_LATIDO
-som_latido = None
-volume_latido = VOLUME_LATIDO
+    def tocar_latido(self):
+        if self.som_latido is not None:
+            self.som_latido.play()
+
+    def clicou_jogar(self, posicao_mouse):
+        return self.rect_botao_jogar.collidepoint(posicao_mouse)
+
+    # Atualizar contador, recebe os dicionarios e renderiza o texto de cada item e calcula a posição X de cada um lado a lado
+
+    def atualizar_contadores(self, quantidades_coletadas, quantidades_necessarias):
+        self.superficies_contadores = []
+        x, y = self.posicao_inicial_contadores
+
+        for rotulo, tipo in self.rotulos:
+            coletados = quantidades_coletadas[tipo]
+            total = quantidades_necessarias[tipo]
+            superficie = self.fonte_texto.render(
+                f"{rotulo}: {coletados}/{total}", True, COR_TEXTO
+            )
+            self.superficies_contadores.append((superficie, (x, y)))
+            x += superficie.get_width() + self.espacamento_contadores
+
+    def desenhar_menu(self, tela):
+        pygame.draw.rect(tela, COR_PAINEL, self.rect_card_menu, border_radius=16)
+        tela.blit(self.superficie_titulo, self.rect_titulo)
+        pygame.draw.rect(tela, COR_VITORIA, self.rect_botao_jogar, border_radius=12)
+        tela.blit(self.superficie_botao_jogar, self.rect_texto_jogar)
+        tela.blit(self.superficie_dica_menu, self.rect_dica_menu)
+
+    # Desenha o fundo do painel superior todo os contadores a frase de introdução e quando estado = ESTADO_VITORIA a mensagem fica centralizada "Você venceu!"
+
+    def desenhar(self, tela, estado):
+        pygame.draw.rect(tela, COR_PAINEL, self.rect_painel)
+
+        for superficie, posicao in self.superficies_contadores:
+            tela.blit(superficie, posicao)
+
+        tela.blit(self.superficie_instrucoes, self.posicao_instrucoes)
+
+        if estado == ESTADO_VITORIA:
+            tela.blit(self.superficie_vitoria, self.rect_vitoria)

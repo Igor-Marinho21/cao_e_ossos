@@ -71,5 +71,6 @@ TAMANHO_FONTE_VITORIA = 36
 VOLUME_LATIDO = 0.6
 
 # Valores possíveis para o estado da partida.
+ESTADO_MENU = "menu"
 ESTADO_JOGANDO = "jogando"
 ESTADO_VITORIA = "vitoria"

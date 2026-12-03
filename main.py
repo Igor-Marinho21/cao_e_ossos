@@ -3,17 +3,12 @@ import pygame
 import casinha
 from cao import Cao
 from configuracoes import (
-    ALTURA_PAINEL,
-    ALTURA_TELA,
     CAMINHO_IMAGEM_CASINHA,
     COR_FUNDO,
-    COR_PAINEL,
-    COR_TEXTO,
-    COR_VITORIA,
     ESTADO_JOGANDO,
+    ESTADO_MENU,
     ESTADO_VITORIA,
     FPS,
-    LARGURA_TELA,
     TAMANHO_CASINHA,
     TAMANHO_TELA,
     TITULO_JANELA,
@@ -22,6 +17,7 @@ from configuracoes import (
     TOTAL_COMIDAS,
     TOTAL_OSSOS,
 )
+from interface import Interface
 from objetos import criar_itens
 
 
@@ -30,8 +26,6 @@ def main():
     tela = pygame.display.set_mode(TAMANHO_TELA)
     pygame.display.set_caption(TITULO_JANELA)
     relogio = pygame.time.Clock()
-    fonte = pygame.font.Font(None, 24)
-    fonte_vitoria = pygame.font.Font(None, 48)
 
     cao = Cao()
     imagem_casinha = pygame.image.load(str(CAMINHO_IMAGEM_CASINHA)).convert_alpha()
@@ -46,12 +40,27 @@ def main():
         "comida": TOTAL_COMIDAS,
     }
 
-    estado = ESTADO_JOGANDO
+    interface = Interface()
+    interface.atualizar_contadores(quantidades_coletadas, quantidades_necessarias)
+
+    estado = ESTADO_MENU
     executando = True
     while executando:
         for evento in pygame.event.get():
             if evento.type == pygame.QUIT:
                 executando = False
+            elif estado == ESTADO_MENU:
+                if evento.type == pygame.KEYDOWN and evento.key in (
+                    pygame.K_RETURN,
+                    pygame.K_SPACE,
+                ):
+                    estado = ESTADO_JOGANDO
+                elif (
+                    evento.type == pygame.MOUSEBUTTONDOWN
+                    and evento.button == 1
+                    and interface.clicou_jogar(evento.pos)
+                ):
+                    estado = ESTADO_JOGANDO
 
         dt = relogio.tick(FPS) / 1000
         if estado == ESTADO_JOGANDO:
@@ -61,6 +70,10 @@ def main():
                 if not item.coletado and cao.rect.colliderect(item.rect):
                     item.coletado = True
                     quantidades_coletadas[item.tipo] += 1
+                    interface.atualizar_contadores(
+                        quantidades_coletadas, quantidades_necessarias
+                    )
+                    interface.tocar_latido()
 
             if casinha.verificar_vitoria(
                 cao.rect, quantidades_coletadas, quantidades_necessarias
@@ -68,42 +81,14 @@ def main():
                 estado = ESTADO_VITORIA
 
         tela.fill(COR_FUNDO)
-        pygame.draw.rect(tela, COR_PAINEL, (0, 0, LARGURA_TELA, ALTURA_PAINEL))
-        casinha.desenhar(tela)
+        if estado != ESTADO_MENU:
+            casinha.desenhar(tela)
 
-        for item in itens:
-            item.desenhar(tela)
-        cao.desenhar(tela)
+            for item in itens:
+                item.desenhar(tela)
+            cao.desenhar(tela)
 
-        rotulos = (
-            ("Osso", "osso"),
-            ("Bola", "bola"),
-            ("Coleira", "coleira"),
-            ("Comida", "comida"),
-        )
-        x = 14
-        for rotulo, tipo in rotulos:
-            texto = fonte.render(
-                f"{rotulo}: {quantidades_coletadas[tipo]}/{quantidades_necessarias[tipo]}",
-                True,
-                COR_TEXTO,
-            )
-            tela.blit(texto, (x, 12))
-            x += texto.get_width() + 20
-
-        instrucao = fonte.render(
-            "Use as setas para coletar tudo e depois entre na casinha.",
-            True,
-            COR_TEXTO,
-        )
-        tela.blit(instrucao, (14, 47))
-
-        if estado == ESTADO_VITORIA:
-            mensagem = fonte_vitoria.render("Você venceu!", True, COR_VITORIA)
-            tela.blit(
-                mensagem,
-                mensagem.get_rect(center=(LARGURA_TELA // 2, ALTURA_TELA // 2)),
-            )
+        interface.desenhar(tela, estado)
 
         pygame.display.flip()
 
