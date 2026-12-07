@@ -1,5 +1,4 @@
 import pygame
-
 import casinha
 from cao import Cao
 from configuracoes import (
@@ -103,6 +102,7 @@ def main():
                     interface.avisar_faltando(faltando)
                 else:
                     estado = ESTADO_VITORIA 
+                    interface.tocar_vitoria()
                     
         tela.fill(COR_FUNDO)
         if estado != ESTADO_MENU:

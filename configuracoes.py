@@ -17,6 +17,7 @@ CAMINHO_IMAGEM_COLEIRA = PASTA_IMAGENS / "coleira.png"
 CAMINHO_IMAGEM_COMIDA = PASTA_IMAGENS / "comida.png"
 CAMINHO_IMAGEM_CASINHA = PASTA_IMAGENS / "casinha.png"
 CAMINHO_SOM_LATIDO = PASTA_SONS / "latido.mp3"
+CAMINHO_SOM_VITORIA = PASTA_SONS / "vitoria.mp3"
 
 # Janela e ritmo do jogo.
 TITULO_JANELA = "Cão e Ossos"
@@ -70,6 +71,7 @@ TAMANHO_FONTE_VITORIA = 36
 
 # Volume entre 0.0 (mudo) e 1.0 (máximo).
 VOLUME_LATIDO = 0.4
+VOLUME_VITORIA = 0.5
 
 # Valores possíveis para o estado da partida.
 ESTADO_MENU = "menu"

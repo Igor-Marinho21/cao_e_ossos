@@ -5,6 +5,7 @@ from configuracoes import (
     ALTURA_PAINEL,
     ALTURA_TELA,
     CAMINHO_SOM_LATIDO,
+    CAMINHO_SOM_VITORIA,
     COR_PAINEL,
     COR_TEXTO,
     COR_VITORIA,
@@ -16,6 +17,7 @@ from configuracoes import (
     TAMANHO_FONTE_VITORIA,
     TITULO_JANELA,
     VOLUME_LATIDO,
+    VOLUME_VITORIA,
 )
 
 class Interface:
@@ -87,6 +89,7 @@ class Interface:
         self.caminho_som_latido = CAMINHO_SOM_LATIDO
         self.volume_latido = VOLUME_LATIDO
         self.som_latido = None
+        self.som_vitoria = None
         self.carregar_som()
 
     # Verifica Mixer no Pygame se está iniciando com o arquivo latido.wav (ainda vou colocar o asset) -> Fiz pra nao travar se nao existir
@@ -95,10 +98,17 @@ class Interface:
         if pygame.mixer.get_init() and self.caminho_som_latido.exists():
             self.som_latido = pygame.mixer.Sound(str(self.caminho_som_latido))
             self.som_latido.set_volume(self.volume_latido)
+        if pygame.mixer.get_init() and CAMINHO_SOM_VITORIA.exists():
+            self.som_vitoria = pygame.mixer.Sound(str(CAMINHO_SOM_VITORIA))
+            self.som_vitoria.set_volume(VOLUME_VITORIA)
 
     def tocar_latido(self):
         if self.som_latido is not None:
             self.som_latido.play()
+            
+    def tocar_vitoria(self):
+        if self.som_vitoria is not None:
+            self.som_vitoria.play()
 
     def clicou_jogar(self, posicao_mouse):
         return self.rect_botao_jogar.collidepoint(posicao_mouse)
