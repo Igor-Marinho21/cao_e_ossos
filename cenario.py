@@ -1,4 +1,4 @@
-# cenario do rio: desenha o fundo, faz a agua mexer e ve onde o cao n pode passar
+# Cenário do rio: rever o tutorial no youtube
 
 import pygame
 
@@ -18,7 +18,6 @@ class Cenario:
         self.imagem = pygame.image.load(str(CAMINHO_IMAGEM_CENARIO)).convert()
         self.rect = self.imagem.get_rect(topleft=POSICAO_CENARIO)
 
-        # tudo q ta pintado na img de colisao vira bloqueado pro cao
         imagem_colisao = pygame.image.load(str(CAMINHO_COLISAO_CENARIO)).convert_alpha()
         self.mascara_colisao = pygame.mask.from_surface(imagem_colisao)
 
@@ -30,7 +29,7 @@ class Cenario:
             self.quadros_agua.append(pygame.image.load(str(caminho)).convert_alpha())
         self.tempo = 0.0
 
-        # copas: img, posicao na tela e onde fica o chao do tronco (tb na tela)
+        # Copas: imagem, posição na tela e a linha do chão do tronco.
         self.copas = []
         for arquivo, (x, y), chao in COPAS_ARVORES:
             imagem = pygame.image.load(str(PASTA_CENARIO / arquivo)).convert_alpha()
