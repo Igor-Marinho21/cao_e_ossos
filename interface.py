@@ -30,7 +30,7 @@ class Interface:
             ("Coleira", "coleira"),
             ("Comida", "comida"),
         )
-        self.texto_instrucoes = "Use as setas para coletar tudo e depois entre na casinha."
+        self.texto_instrucoes = "Use as setas ou WASD para coletar tudo e depois entre na casinha."
         self.texto_vitoria = "Você venceu!"
         self.posicao_inicial_contadores = (20, 12)
         self.espacamento_contadores = 24
