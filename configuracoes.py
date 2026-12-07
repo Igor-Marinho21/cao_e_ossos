@@ -1,5 +1,5 @@
 # Configurações compartilhadas. Altere os valores deste arquivo para ajustar o jogo.
-# Este projeto usa três ossos do mesmo tipo, conforme a ideia original.
+# Este projeto usa um item de cada tipo: osso, bola, coleira e comida.
 
 from pathlib import Path
 
