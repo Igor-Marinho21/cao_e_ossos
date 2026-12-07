@@ -39,7 +39,7 @@ VELOCIDADE_CAO = 240.0
 
 # Um item de cada tipo, posicionado pelo canto superior esquerdo.
 TOTAL_OSSOS = 1
-TAMANHO_OSSO = (48, 48)
+TAMANHO_OSSO = (60, 36)
 POSICOES_OSSOS = ((210, 150),)
 
 TOTAL_BOLAS = 1
@@ -51,7 +51,7 @@ TAMANHO_COLEIRA = (48, 48)
 POSICOES_COLEIRAS = ((540, 150),)
 
 TOTAL_COMIDAS = 1
-TAMANHO_COMIDA = (52, 48)
+TAMANHO_COMIDA = (55, 48)
 POSICOES_COMIDAS = ((280, 440),)
 
 # Aliases mantidos para compatibilidade com o esqueleto de jogo.py.
