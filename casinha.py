@@ -1,4 +1,4 @@
-# Pessoa 3: dados iniciais da casinha.
+# dados iniciais da casinha.
 
 import pygame
 

@@ -1,9 +1,5 @@
-# Configurações compartilhadas. Altere os valores deste arquivo para ajustar o jogo.
-# Este projeto usa três ossos do mesmo tipo, conforme a ideia original.
-
 from pathlib import Path
 
-# Caminhos relativos ao projeto: funcionam mesmo se a pasta for movida.
 PASTA_PROJETO = Path(__file__).resolve().parent
 PASTA_ASSETS = PASTA_PROJETO / "assets"
 PASTA_IMAGENS = PASTA_ASSETS / "imagens"
@@ -32,12 +28,12 @@ COR_PAINEL = (245, 240, 225)
 COR_TEXTO = (35, 35, 35)
 COR_VITORIA = (20, 100, 45)
 
-# Cão: posições em pixels e velocidade em pixels por segundo.
+# doguinho: posições dos pixels e velocidade em pixels por segundo.
 TAMANHO_CAO = (64, 64)
 POSICAO_INICIAL_CAO = (60, 260)
 VELOCIDADE_CAO = 240.0
 
-# Um item de cada tipo, posicionado pelo canto superior esquerdo.
+# Os itens, posicionado pelo canto superior esquerdo.
 TOTAL_OSSOS = 1
 TAMANHO_OSSO = (48, 48)
 POSICOES_OSSOS = ((210, 150),)
@@ -75,3 +71,27 @@ VOLUME_LATIDO = 0.6
 ESTADO_MENU = "menu"
 ESTADO_JOGANDO = "jogando"
 ESTADO_VITORIA = "vitoria"
+
+# cenario do rio (as imgs tao em assets/imagens/cenario)
+PASTA_CENARIO = PASTA_IMAGENS / "cenario"
+CAMINHO_IMAGEM_CENARIO = PASTA_CENARIO / "cenario.png"
+
+# img da colisao: o q ta pintado de vermelho o cao n atravessa
+# (a agua e os troncos das arvores grandes). da pra editar no paint msm
+CAMINHO_COLISAO_CENARIO = PASTA_CENARIO / "colisao.png"
+
+# copas das 3 arvores grandes, recortadas do cenario pra ficarem na frente
+# do cao. cada uma: arquivo, posicao dentro do cenario e a altura do chao
+# onde fica o tronco (tb dentro do cenario)
+COPAS_ARVORES = (
+    ("copa_esquerda.png", (98, 106), 246),
+    ("copa_direita.png", (468, 30), 172),
+    ("copa_baixo.png", (34, 352), 512),
+)
+
+# quadros da agua mexendo: agua_0.png, agua_1.png...
+QUANTIDADE_QUADROS_AGUA = 8
+VELOCIDADE_ANIMACAO_AGUA = 7  # quadros por seg
+
+# o cenario fica embaixo do painel
+POSICAO_CENARIO = (0, ALTURA_PAINEL)

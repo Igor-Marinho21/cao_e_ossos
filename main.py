@@ -2,6 +2,7 @@ import pygame
 
 import casinha
 from cao import Cao
+from cenario import Cenario
 from configuracoes import (
     CAMINHO_IMAGEM_CASINHA,
     COR_FUNDO,
@@ -27,6 +28,7 @@ def main():
     pygame.display.set_caption(TITULO_JANELA)
     relogio = pygame.time.Clock()
 
+    cenario = Cenario()
     cao = Cao()
     imagem_casinha = pygame.image.load(str(CAMINHO_IMAGEM_CASINHA)).convert_alpha()
     casinha.imagem = pygame.transform.scale(imagem_casinha, TAMANHO_CASINHA)
@@ -85,6 +87,7 @@ def main():
 
 
         dt = relogio.tick(FPS) / 1000
+        cenario.atualizar(dt)
         if estado == ESTADO_JOGANDO:
             cao.atualizar(pygame.key.get_pressed(), dt)
 
@@ -103,6 +106,7 @@ def main():
                 estado = ESTADO_VITORIA
 
         tela.fill(COR_FUNDO)
+        cenario.desenhar(tela)
         if estado != ESTADO_MENU:
             casinha.desenhar(tela)
 
