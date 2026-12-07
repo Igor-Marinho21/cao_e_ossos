@@ -39,11 +39,20 @@ def todos_coletados(quantidades_coletadas, quantidades_necessarias): #RECEBE OS 
             
     return True #APENAS RETORNA TRUE SE TODOS OS OBJETOS FORAM DEVIDAMENTE ATENDIDOS
 
-
 #VERIFICA SE O CAO CHEGOU NA PORTA DEPOIS DE COLETAR TUDO
 def verificar_vitoria(rect_cao, quantidades_coletadas, quantidades_necessarias):
-    if ((todos_coletados(quantidades_coletadas, quantidades_necessarias)) and (rect_entrada.collidepoint(rect_cao.center))): #CONDIÇÃO DA VITÓRIA: VERIFICA SE A FUNÇÃO DOS COLETÁVEIS É TRUE E VERIFICA SE O (x, y) CENTRAL DO CÃO ESTÁ DENTRO DO RECT DA ENTRADA  
-        
+    if ((todos_coletados(quantidades_coletadas, quantidades_necessarias)) and (rect_entrada.collidepoint(rect_cao.center))): #CONDIÇÃO DA VITÓRIA: VERIFICA SE A FUNÇÃO DOS COLETÁVEIS É TRUE E VERIFICA SE O (x, y) CENTRAL DO CÃO ESTÁ DENTRO DO RECT DA ENTRADA      
         return True
-        
     return False
+
+#VERIFICA SE O CÃO ESTÁ NA PORTA, INDEPENDENTE DE TER COLETADO TUDO 
+def cao_na_porta(rect_cao):
+    return rect_entrada.collidepoint(rect_cao.center)
+
+#VERIFICA SE FALTA ALGUM ITEM PARA COLETAR, RETORNANDO UMA LISTA PARA ESSES OBJETOS QUE FALTAM
+def itens_faltando(quantidades_coletadas, quantidades_necessarias):
+    faltando = []
+    for tipo in quantidades_necessarias:
+        if quantidades_coletadas[tipo] < quantidades_necessarias[tipo]:
+            faltando.append(tipo)
+    return faltando

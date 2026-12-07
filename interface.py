@@ -35,6 +35,8 @@ class Interface:
         self.posicao_inicial_contadores = (20, 12)
         self.espacamento_contadores = 24
         self.posicao_instrucoes = (20, 46)
+        self.superficie_aviso = None
+        self.tempo_aviso = 0.0
 
         # Para a pessoa poder jogar denovo dps de ganhar
         self.centro_mensagem_vitoria = (LARGURA_TELA // 2, 265)
@@ -118,6 +120,18 @@ class Interface:
             )
             self.superficies_contadores.append((superficie, (x, y)))
             x += superficie.get_width() + self.espacamento_contadores
+                     
+    def avisar_faltando(self, tipos): 
+        nomes = [rotulo.lower() for rotulo, tipo in self.rotulos if tipo in tipos]
+        texto = "Ainda falta: " + ", ".join(nomes) + "!"
+        self.superficie_aviso = self.fonte_texto.render(texto, True, COR_TEXTO)
+        self.tempo_aviso = 2.0  # segundos que o aviso fica na tela
+
+    def atualizar_aviso(self, dt):
+        if self.tempo_aviso > 0:
+            self.tempo_aviso -= dt
+            if self.tempo_aviso <= 0:
+                self.superficie_aviso = None
 
     def desenhar_menu(self, tela):
         pygame.draw.rect(tela, COR_PAINEL, self.rect_card_menu, border_radius=16)
@@ -146,6 +160,14 @@ class Interface:
             tela.blit(superficie, posicao)
 
         tela.blit(self.superficie_instrucoes, self.posicao_instrucoes)
+        
+        
+        if self.superficie_aviso is not None and estado != ESTADO_VITORIA:
+            rect_aviso = self.superficie_aviso.get_rect(
+                midbottom=(LARGURA_TELA // 2, ALTURA_TELA - 20)
+            )
+            pygame.draw.rect(tela, COR_PAINEL, rect_aviso.inflate(24, 12), border_radius=8)
+            tela.blit(self.superficie_aviso, rect_aviso)
 
         if estado == ESTADO_VITORIA:
             self.desenhar_vitoria(tela)
