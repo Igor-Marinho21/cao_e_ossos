@@ -21,6 +21,7 @@ from configuracoes import (
     TAMANHO_COMIDA_CENARIO,
     TAMANHO_ITEM_CENARIO,
     TAMANHO_OSSO,
+    TAMANHO_OSSO_CENARIO,
 )
 
 
@@ -54,7 +55,7 @@ def criar_itens():
 # msm coisa do criar_itens mas com os itens menores e nos lugares do cenario do rio
 def criar_itens_cenario():
     configuracoes_itens = (
-        ("osso", CAMINHO_IMAGEM_OSSO, POSICAO_OSSO_CENARIO, TAMANHO_ITEM_CENARIO),
+        ("osso", CAMINHO_IMAGEM_OSSO, POSICAO_OSSO_CENARIO, TAMANHO_OSSO_CENARIO),
         ("bola", CAMINHO_IMAGEM_BOLA, POSICAO_BOLA_CENARIO, TAMANHO_ITEM_CENARIO),
         ("coleira", CAMINHO_IMAGEM_COLEIRA, POSICAO_COLEIRA_CENARIO, TAMANHO_ITEM_CENARIO),
         ("comida", CAMINHO_IMAGEM_COMIDA, POSICAO_COMIDA_CENARIO, TAMANHO_COMIDA_CENARIO),

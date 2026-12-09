@@ -1,3 +1,6 @@
+# Configurações compartilhadas. Altere os valores deste arquivo para ajustar o jogo.
+# Este projeto usa um item de cada tipo: osso, bola, coleira e comida.
+
 from pathlib import Path
 
 PASTA_PROJETO = Path(__file__).resolve().parent
@@ -12,7 +15,8 @@ CAMINHO_IMAGEM_BOLA = PASTA_IMAGENS / "bola.png"
 CAMINHO_IMAGEM_COLEIRA = PASTA_IMAGENS / "coleira.png"
 CAMINHO_IMAGEM_COMIDA = PASTA_IMAGENS / "comida.png"
 CAMINHO_IMAGEM_CASINHA = PASTA_IMAGENS / "casinha.png"
-CAMINHO_SOM_LATIDO = PASTA_SONS / "latido.wav"
+CAMINHO_SOM_LATIDO = PASTA_SONS / "latido.mp3"
+CAMINHO_SOM_VITORIA = PASTA_SONS / "vitoria.mp3"
 
 # Janela e ritmo do jogo.
 TITULO_JANELA = "Cão e Ossos"
@@ -35,7 +39,7 @@ VELOCIDADE_CAO = 240.0
 
 # Os itens, posicionado pelo canto superior esquerdo.
 TOTAL_OSSOS = 1
-TAMANHO_OSSO = (48, 48)
+TAMANHO_OSSO = (60, 36)
 POSICOES_OSSOS = ((210, 150),)
 
 TOTAL_BOLAS = 1
@@ -47,7 +51,7 @@ TAMANHO_COLEIRA = (48, 48)
 POSICOES_COLEIRAS = ((540, 150),)
 
 TOTAL_COMIDAS = 1
-TAMANHO_COMIDA = (52, 48)
+TAMANHO_COMIDA = (55, 48)
 POSICOES_COMIDAS = ((280, 440),)
 
 # Aliases mantidos para compatibilidade com o esqueleto de jogo.py.
@@ -65,7 +69,8 @@ TAMANHO_FONTE_TEXTO = 24
 TAMANHO_FONTE_VITORIA = 36
 
 # Volume entre 0.0 (mudo) e 1.0 (máximo).
-VOLUME_LATIDO = 0.6
+VOLUME_LATIDO = 0.4
+VOLUME_VITORIA = 0.5
 
 # Valores possíveis para o estado da partida.
 ESTADO_MENU = "menu"
@@ -105,7 +110,8 @@ ALTURA_PES_CAO = 12
 
 # itens no cenario, cada um num canto do mapa (pra pegar o osso e a bola tem q passar pela ponte)
 TAMANHO_ITEM_CENARIO = (32, 32)
-TAMANHO_COMIDA_CENARIO = (35, 32)
+TAMANHO_OSSO_CENARIO = (40, 24)  # msm proporcao do TAMANHO_OSSO
+TAMANHO_COMIDA_CENARIO = (37, 32)
 POSICAO_OSSO_CENARIO = (29, 249)
 POSICAO_BOLA_CENARIO = (114, 326)
 POSICAO_COLEIRA_CENARIO = (674, 124)

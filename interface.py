@@ -5,6 +5,7 @@ from configuracoes import (
     ALTURA_PAINEL,
     ALTURA_TELA,
     CAMINHO_SOM_LATIDO,
+    CAMINHO_SOM_VITORIA,
     COR_PAINEL,
     COR_TEXTO,
     COR_VITORIA,
@@ -16,6 +17,7 @@ from configuracoes import (
     TAMANHO_FONTE_VITORIA,
     TITULO_JANELA,
     VOLUME_LATIDO,
+    VOLUME_VITORIA,
 )
 
 class Interface:
@@ -30,11 +32,13 @@ class Interface:
             ("Coleira", "coleira"),
             ("Comida", "comida"),
         )
-        self.texto_instrucoes = "Use as setas para coletar tudo e depois entre na casinha."
+        self.texto_instrucoes = "Use as setas ou WASD para coletar tudo e depois entre na casinha."
         self.texto_vitoria = "Você venceu!"
         self.posicao_inicial_contadores = (20, 12)
         self.espacamento_contadores = 24
         self.posicao_instrucoes = (20, 46)
+        self.superficie_aviso = None
+        self.tempo_aviso = 0.0
 
         # Para a pessoa poder jogar denovo dps de ganhar
         self.centro_mensagem_vitoria = (LARGURA_TELA // 2, 265)
@@ -85,6 +89,7 @@ class Interface:
         self.caminho_som_latido = CAMINHO_SOM_LATIDO
         self.volume_latido = VOLUME_LATIDO
         self.som_latido = None
+        self.som_vitoria = None
         self.carregar_som()
 
     # Verifica Mixer no Pygame se está iniciando com o arquivo latido.wav (ainda vou colocar o asset) -> Fiz pra nao travar se nao existir
@@ -93,10 +98,17 @@ class Interface:
         if pygame.mixer.get_init() and self.caminho_som_latido.exists():
             self.som_latido = pygame.mixer.Sound(str(self.caminho_som_latido))
             self.som_latido.set_volume(self.volume_latido)
+        if pygame.mixer.get_init() and CAMINHO_SOM_VITORIA.exists():
+            self.som_vitoria = pygame.mixer.Sound(str(CAMINHO_SOM_VITORIA))
+            self.som_vitoria.set_volume(VOLUME_VITORIA)
 
     def tocar_latido(self):
         if self.som_latido is not None:
             self.som_latido.play()
+            
+    def tocar_vitoria(self):
+        if self.som_vitoria is not None:
+            self.som_vitoria.play()
 
     def clicou_jogar(self, posicao_mouse):
         return self.rect_botao_jogar.collidepoint(posicao_mouse)
@@ -118,6 +130,18 @@ class Interface:
             )
             self.superficies_contadores.append((superficie, (x, y)))
             x += superficie.get_width() + self.espacamento_contadores
+                     
+    def avisar_faltando(self, tipos): 
+        nomes = [rotulo.lower() for rotulo, tipo in self.rotulos if tipo in tipos]
+        texto = "Ainda falta: " + ", ".join(nomes) + "!"
+        self.superficie_aviso = self.fonte_texto.render(texto, True, COR_TEXTO)
+        self.tempo_aviso = 2.0  # segundos que o aviso fica na tela
+
+    def atualizar_aviso(self, dt):
+        if self.tempo_aviso > 0:
+            self.tempo_aviso -= dt
+            if self.tempo_aviso <= 0:
+                self.superficie_aviso = None
 
     def desenhar_menu(self, tela):
         pygame.draw.rect(tela, COR_PAINEL, self.rect_card_menu, border_radius=16)
@@ -146,6 +170,14 @@ class Interface:
             tela.blit(superficie, posicao)
 
         tela.blit(self.superficie_instrucoes, self.posicao_instrucoes)
+        
+        
+        if self.superficie_aviso is not None and estado != ESTADO_VITORIA:
+            rect_aviso = self.superficie_aviso.get_rect(
+                midbottom=(LARGURA_TELA // 2, ALTURA_TELA - 20)
+            )
+            pygame.draw.rect(tela, COR_PAINEL, rect_aviso.inflate(24, 12), border_radius=8)
+            tela.blit(self.superficie_aviso, rect_aviso)
 
         if estado == ESTADO_VITORIA:
             self.desenhar_vitoria(tela)

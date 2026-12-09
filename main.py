@@ -1,5 +1,4 @@
 import pygame
-
 import casinha
 from cao_cenario import CaoCenario
 from cenario import Cenario
@@ -23,7 +22,6 @@ from configuracoes import (
 )
 from interface import Interface
 from objetos import criar_itens_cenario
-
 
 def main():
     pygame.init()
@@ -50,7 +48,6 @@ def main():
 
     interface = Interface()
     interface.atualizar_contadores(quantidades_coletadas, quantidades_necessarias)
-
     estado = ESTADO_MENU
     executando = True
     while executando:
@@ -96,7 +93,7 @@ def main():
         cenario.atualizar(dt)
         if estado == ESTADO_JOGANDO:
             cao.atualizar(pygame.key.get_pressed(), dt)
-
+            interface.atualizar_aviso(dt)
             for item in itens:
                 if not item.coletado and cao.rect.colliderect(item.rect):
                     item.coletado = True
@@ -106,11 +103,16 @@ def main():
                     )
                     interface.tocar_latido()
 
-            if casinha.verificar_vitoria(
-                cao.rect, quantidades_coletadas, quantidades_necessarias
-            ):
-                estado = ESTADO_VITORIA
-
+            if casinha.cao_na_porta(cao.rect):
+                faltando = casinha.itens_faltando(
+                    quantidades_coletadas, quantidades_necessarias
+                )
+                if faltando:
+                    interface.avisar_faltando(faltando)
+                else:
+                    estado = ESTADO_VITORIA 
+                    interface.tocar_vitoria()
+                    
         tela.fill(COR_FUNDO)
         cenario.desenhar(tela)
         if estado != ESTADO_MENU:

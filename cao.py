@@ -38,9 +38,14 @@ class Cao:
         self.olhando_esquerda = False
         self.tempo_animacao = 0.0
 
-    def atualizar(self, teclas, dt):
-        self.direcao_x = int(teclas[pygame.K_RIGHT]) - int(teclas[pygame.K_LEFT])
-        self.direcao_y = int(teclas[pygame.K_DOWN]) - int(teclas[pygame.K_UP])
+    def atualizar(self, teclas, dt): #movimentação do cão
+        direita = teclas[pygame.K_RIGHT] or teclas[pygame.K_d]
+        esquerda = teclas[pygame.K_LEFT] or teclas[pygame.K_a]
+        baixo = teclas[pygame.K_DOWN] or teclas[pygame.K_s]
+        cima = teclas[pygame.K_UP] or teclas[pygame.K_w]
+
+        self.direcao_x = int(direita) - int(esquerda)
+        self.direcao_y = int(baixo) - int(cima)
 
         direcao = pygame.Vector2(self.direcao_x, self.direcao_y)
         andando = direcao.length_squared() > 0
