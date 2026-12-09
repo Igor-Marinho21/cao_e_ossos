@@ -95,3 +95,23 @@ VELOCIDADE_ANIMACAO_AGUA = 7  # quadros por seg
 
 # o cenario fica embaixo do painel
 POSICAO_CENARIO = (0, ALTURA_PAINEL)
+
+# no cenario as coisas sao menores, entao o cao e os itens tb diminuem
+TAMANHO_CAO_CENARIO = (48, 48)
+VELOCIDADE_CAO_CENARIO = 180.0
+POSICAO_INICIAL_CAO_CENARIO = (590, 340)
+# so os pes do cao batem nas coisas, assim ele consegue passar atras das copas
+ALTURA_PES_CAO = 12
+
+# itens no cenario, cada um num canto do mapa (pra pegar o osso e a bola tem q passar pela ponte)
+TAMANHO_ITEM_CENARIO = (32, 32)
+TAMANHO_COMIDA_CENARIO = (35, 32)
+POSICAO_OSSO_CENARIO = (29, 249)
+POSICAO_BOLA_CENARIO = (114, 326)
+POSICAO_COLEIRA_CENARIO = (674, 124)
+POSICAO_COMIDA_CENARIO = (622, 544)
+
+# casinha menor no canto de baixo na direita, a porta diminuiu junto
+TAMANHO_CASINHA_CENARIO = (76, 99)
+POSICAO_CASINHA_CENARIO = (724, 501)
+AREA_ENTRADA_CASINHA_CENARIO = (748, 557, 27, 43)

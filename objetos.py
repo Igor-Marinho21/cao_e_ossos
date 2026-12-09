@@ -11,9 +11,15 @@ from configuracoes import (
     POSICOES_COLEIRAS,
     POSICOES_COMIDAS,
     POSICOES_OSSOS,
+    POSICAO_BOLA_CENARIO,
+    POSICAO_COLEIRA_CENARIO,
+    POSICAO_COMIDA_CENARIO,
+    POSICAO_OSSO_CENARIO,
     TAMANHO_BOLA,
     TAMANHO_COLEIRA,
     TAMANHO_COMIDA,
+    TAMANHO_COMIDA_CENARIO,
+    TAMANHO_ITEM_CENARIO,
     TAMANHO_OSSO,
 )
 
@@ -42,4 +48,18 @@ def criar_itens():
         ItemColetavel(tipo, caminho, posicao, tamanho)
         for tipo, caminho, posicoes, tamanho in configuracoes_itens
         for posicao in posicoes
+    ]
+
+
+# msm coisa do criar_itens mas com os itens menores e nos lugares do cenario do rio
+def criar_itens_cenario():
+    configuracoes_itens = (
+        ("osso", CAMINHO_IMAGEM_OSSO, POSICAO_OSSO_CENARIO, TAMANHO_ITEM_CENARIO),
+        ("bola", CAMINHO_IMAGEM_BOLA, POSICAO_BOLA_CENARIO, TAMANHO_ITEM_CENARIO),
+        ("coleira", CAMINHO_IMAGEM_COLEIRA, POSICAO_COLEIRA_CENARIO, TAMANHO_ITEM_CENARIO),
+        ("comida", CAMINHO_IMAGEM_COMIDA, POSICAO_COMIDA_CENARIO, TAMANHO_COMIDA_CENARIO),
+    )
+    return [
+        ItemColetavel(tipo, caminho, posicao, tamanho)
+        for tipo, caminho, posicao, tamanho in configuracoes_itens
     ]
