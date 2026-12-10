@@ -9,7 +9,7 @@ O jogador controla o **Byte**, um cachorro, que precisa coletar quatro itens esp
 |:---:|:---:|:---:|:---:|:---:|
 | [Marília Sofia de França Silva](mailto:msfs2@cin.ufpe.br) | [João Victor Ambe Carneiro](mailto:jvac2@cin.ufpe.br) | [Igor Malta Marinho](mailto:imm3@cin.ufpe.br) | [Guilherme Santos do Prado](mailto:gsp4@cin.ufpe.br) | [José Luiz de Sá Neto](mailto:jlsn2@cin.ufpe.br) |
 
-## ▶️ Como executar
+## Como executar
 1. Instale o [Python 3](https://www.python.org/downloads/).
 2. Instale as dependências:
    ```
@@ -34,7 +34,7 @@ O jogo atende aos requisitos mínimos da disciplina:
 
 Além do mínimo, o jogo tem menu inicial, tela de vitória com a opção de jogar de novo, itens que mudam de lugar durante a partida (eles piscam antes de pular para outro ponto do mapa), cronômetro de partida com registro de melhor tempo, animação de caminhada do Byte, som de latido ao coletar um item, som de vitória e um aviso dos itens que ainda faltam quando o Byte chega à casinha antes de coletar tudo.
 
-## 📸 Capturas de tela
+## Capturas de tela
 | Menu inicial | Começo da partida | Cruzando a ponte |
 |:---:|:---:|:---:|
 | ![Menu inicial do jogo](assets/capturas/menu.png) | ![Byte no começo da partida, com o cronômetro no painel](assets/capturas/inicio.png) | ![Byte cruzando a ponte com parte dos itens coletada](assets/capturas/ponte.png) |
