@@ -32,7 +32,7 @@ O jogo atende aos requisitos mínimos da disciplina:
 - **Registro por tipo:** o painel no topo da tela mostra quantos itens de cada tipo já foram coletados.
 - **Orientação a objetos:** o código é organizado nas classes `Cao`, `CaoCenario`, `ItemColetavel`, `Interface` e `Cenario`.
 
-Além do mínimo, o jogo tem menu inicial, tela de vitória com a opção de jogar de novo, animação de caminhada do Byte, som de latido ao coletar um item, som de vitória e um aviso dos itens que ainda faltam quando o Byte chega à casinha antes de coletar tudo.
+Além do mínimo, o jogo tem menu inicial, tela de vitória com a opção de jogar de novo, cronômetro de partida com registro de melhor tempo, animação de caminhada do Byte, som de latido ao coletar um item, som de vitória e um aviso dos itens que ainda faltam quando o Byte chega à casinha antes de coletar tudo.
 
 ## 📸 Capturas de tela
 | Menu inicial | Cruzando a ponte | Vitória |
@@ -49,7 +49,7 @@ cao_e_ossos/
 ├── cao_cenario.py     # classe CaoCenario: herda de Cao e acrescenta a colisão com o cenário
 ├── objetos.py         # classe ItemColetavel e a função criar_itens
 ├── casinha.py         # desenho da casinha e verificação da vitória
-├── interface.py       # classe Interface: painel, contadores, menu, tela de vitória, avisos e sons
+├── interface.py       # classe Interface: painel, contadores, cronômetro/recorde, menu, tela de vitória, avisos e sons
 ├── cenario.py         # classe Cenario: fundo, água animada, mapa de colisão e copas das árvores
 ├── configuracoes.py   # constantes do jogo
 └── assets/            # imagens e sons
@@ -78,7 +78,7 @@ A partida tem três estados: **menu**, **jogando** e **vitória**. O botão "Jog
 |---|---|
 | [Igor](https://github.com/Igor-Marinho21) | Estrutura dos arquivos, configurações e a classe `Cao`, com movimento e limites da tela |
 | [Guilherme](https://github.com/Guilherme-Prado10) | Casinha (imagem, desenho e condição de vitória) e as imagens dos itens coletáveis |
-| [José](https://github.com/jose1777) | Classe `Interface`, com painel, contadores, menu, som de coleta e tela de vitória |
+| [José](https://github.com/jose1777) | Classe `Interface` (painel, contadores, cronômetro com recorde, menu, som de coleta e tela de vitória) |
 | [Marília Sofia](https://github.com/msofiaf) | Byte animado, controle com WASD, sons de latido e de vitória, aviso dos itens que faltam e README |
 | [João Victor](https://github.com/ambec3) | Cenário do rio, água animada, colisão com o rio e as árvores e o Byte passando atrás das copas |
 
