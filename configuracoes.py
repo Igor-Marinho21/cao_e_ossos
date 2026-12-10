@@ -3,7 +3,6 @@
 
 from pathlib import Path
 
-# Caminhos relativos ao projeto: funcionam mesmo se a pasta for movida.
 PASTA_PROJETO = Path(__file__).resolve().parent
 PASTA_ASSETS = PASTA_PROJETO / "assets"
 PASTA_IMAGENS = PASTA_ASSETS / "imagens"
@@ -33,12 +32,12 @@ COR_PAINEL = (245, 240, 225)
 COR_TEXTO = (35, 35, 35)
 COR_VITORIA = (20, 100, 45)
 
-# Cão: posições em pixels e velocidade em pixels por segundo.
+# doguinho: posições dos pixels e velocidade em pixels por segundo.
 TAMANHO_CAO = (64, 64)
 POSICAO_INICIAL_CAO = (60, 260)
 VELOCIDADE_CAO = 240.0
 
-# Um item de cada tipo, posicionado pelo canto superior esquerdo.
+# Os itens, posicionado pelo canto superior esquerdo.
 TOTAL_OSSOS = 1
 TAMANHO_OSSO = (60, 36)
 POSICOES_OSSOS = ((210, 150),)
@@ -77,3 +76,48 @@ VOLUME_VITORIA = 0.5
 ESTADO_MENU = "menu"
 ESTADO_JOGANDO = "jogando"
 ESTADO_VITORIA = "vitoria"
+
+# cenario do rio (as imgs tao em assets/imagens/cenario)
+PASTA_CENARIO = PASTA_IMAGENS / "cenario"
+CAMINHO_IMAGEM_CENARIO = PASTA_CENARIO / "cenario.png"
+
+# img da colisao: o q ta pintado de vermelho o cao n atravessa
+# (a agua e os troncos das arvores grandes). da pra editar no paint msm
+CAMINHO_COLISAO_CENARIO = PASTA_CENARIO / "colisao.png"
+
+# copas das 3 arvores grandes, recortadas do cenario pra ficarem na frente
+# do cao. cada uma: arquivo, posicao dentro do cenario e a altura do chao
+# onde fica o tronco (tb dentro do cenario)
+COPAS_ARVORES = (
+    ("copa_esquerda.png", (98, 106), 246),
+    ("copa_direita.png", (468, 30), 172),
+    ("copa_baixo.png", (34, 352), 512),
+)
+
+# quadros da agua mexendo: agua_0.png, agua_1.png...
+QUANTIDADE_QUADROS_AGUA = 8
+VELOCIDADE_ANIMACAO_AGUA = 7  # quadros por seg
+
+# o cenario fica embaixo do painel
+POSICAO_CENARIO = (0, ALTURA_PAINEL)
+
+# no cenario as coisas sao menores, entao o cao e os itens tb diminuem
+TAMANHO_CAO_CENARIO = (48, 48)
+VELOCIDADE_CAO_CENARIO = 180.0
+POSICAO_INICIAL_CAO_CENARIO = (590, 340)
+# so os pes do cao batem nas coisas, assim ele consegue passar atras das copas
+ALTURA_PES_CAO = 12
+
+# itens no cenario, cada um num canto do mapa (pra pegar o osso e a bola tem q passar pela ponte)
+TAMANHO_ITEM_CENARIO = (32, 32)
+TAMANHO_OSSO_CENARIO = (40, 24)  # msm proporcao do TAMANHO_OSSO
+TAMANHO_COMIDA_CENARIO = (37, 32)
+POSICAO_OSSO_CENARIO = (29, 249)
+POSICAO_BOLA_CENARIO = (114, 326)
+POSICAO_COLEIRA_CENARIO = (674, 124)
+POSICAO_COMIDA_CENARIO = (622, 544)
+
+# casinha menor no canto de baixo na direita, a porta diminuiu junto
+TAMANHO_CASINHA_CENARIO = (76, 99)
+POSICAO_CASINHA_CENARIO = (724, 501)
+AREA_ENTRADA_CASINHA_CENARIO = (748, 557, 27, 43)

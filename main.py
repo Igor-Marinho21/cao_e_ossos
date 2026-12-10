@@ -1,14 +1,18 @@
 import pygame
 import casinha
-from cao import Cao
+from cao_cenario import CaoCenario
+from cenario import Cenario
 from configuracoes import (
+    AREA_ENTRADA_CASINHA_CENARIO,
     CAMINHO_IMAGEM_CASINHA,
     COR_FUNDO,
     ESTADO_JOGANDO,
     ESTADO_MENU,
     ESTADO_VITORIA,
     FPS,
-    TAMANHO_CASINHA,
+    POSICAO_CASINHA_CENARIO,
+    POSICAO_INICIAL_CAO_CENARIO,
+    TAMANHO_CASINHA_CENARIO,
     TAMANHO_TELA,
     TITULO_JANELA,
     TOTAL_BOLAS,
@@ -17,7 +21,7 @@ from configuracoes import (
     TOTAL_OSSOS,
 )
 from interface import Interface
-from objetos import criar_itens
+from objetos import criar_itens_cenario
 
 def main():
     pygame.init()
@@ -25,10 +29,14 @@ def main():
     pygame.display.set_caption(TITULO_JANELA)
     relogio = pygame.time.Clock()
 
-    cao = Cao()
+    cenario = Cenario()
+    cao = CaoCenario(POSICAO_INICIAL_CAO_CENARIO, cenario)
     imagem_casinha = pygame.image.load(str(CAMINHO_IMAGEM_CASINHA)).convert_alpha()
-    casinha.imagem = pygame.transform.scale(imagem_casinha, TAMANHO_CASINHA)
-    itens = criar_itens()
+    casinha.imagem = pygame.transform.scale(imagem_casinha, TAMANHO_CASINHA_CENARIO)
+    # muda a casinha e a porta dela pro lugar do cenario
+    casinha.rect = pygame.Rect(POSICAO_CASINHA_CENARIO, TAMANHO_CASINHA_CENARIO)
+    casinha.rect_entrada = pygame.Rect(AREA_ENTRADA_CASINHA_CENARIO)
+    itens = criar_itens_cenario()
 
     quantidades_coletadas = {"osso": 0, "bola": 0, "coleira": 0, "comida": 0}
     quantidades_necessarias = {
@@ -70,7 +78,7 @@ def main():
                     pygame.K_SPACE,
                 )
                 if clicou_botao or apertou_tecla:
-                    cao = Cao()
+                    cao = CaoCenario(POSICAO_INICIAL_CAO_CENARIO, cenario)
                     for item in itens:
                         item.coletado = False
                     for tipo in quantidades_coletadas:
@@ -82,6 +90,7 @@ def main():
 
 
         dt = relogio.tick(FPS) / 1000
+        cenario.atualizar(dt)
         if estado == ESTADO_JOGANDO:
             cao.atualizar(pygame.key.get_pressed(), dt)
             interface.atualizar_aviso(dt)
@@ -105,12 +114,16 @@ def main():
                     interface.tocar_vitoria()
                     
         tela.fill(COR_FUNDO)
+        cenario.desenhar(tela)
         if estado != ESTADO_MENU:
             casinha.desenhar(tela)
 
             for item in itens:
                 item.desenhar(tela)
+            # 1o as arvores atras do cao, dps o cao e dps as q ficam na frente dele
+            cenario.desenhar_copas(tela, cao.rect.bottom, False)
             cao.desenhar(tela)
+            cenario.desenhar_copas(tela, cao.rect.bottom, True)
 
         interface.desenhar(tela, estado)
 
