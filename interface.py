@@ -167,7 +167,7 @@ class Interface:
     def registrar_vitoria(self):
         if self.melhor_tempo is None:
             self.melhor_tempo = self.tempo_partida
-            texto = f'Tempo: {self.tempo_partida:.1f}s | Record: {self.melhor_tempo:.1f}s'
+            texto = f'Tempo: {self.tempo_partida:.1f}s | Recorde: {self.melhor_tempo:.1f}s'
         elif self.tempo_partida < self.melhor_tempo:
             self.melhor_tempo = self.tempo_partida
             texto = f"Novo recorde: {self.tempo_partida:.1f}s!"

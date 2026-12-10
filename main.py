@@ -82,7 +82,7 @@ def main():
                     cao = CaoCenario(POSICAO_INICIAL_CAO_CENARIO, cenario)
                     for item in itens:
                         item.coletado = False
-                        sortear_lugares(itens)
+                    sortear_lugares(itens)
                     for tipo in quantidades_coletadas:
                         quantidades_coletadas[tipo] = 0
                     interface.atualizar_contadores(
