@@ -7,7 +7,7 @@ O jogador controla o **Byte**, um cachorro, que precisa coletar quatro itens esp
 ## Equipe (Grupo 13)
 | [![Marília Sofia de França Silva](https://github.com/msofiaf.png?size=100)](https://github.com/msofiaf) | [![João Victor Ambe Carneiro](https://github.com/ambec3.png?size=100)](https://github.com/ambec3) | [![Igor Malta Marinho](https://github.com/Igor-Marinho21.png?size=100)](https://github.com/Igor-Marinho21) | [![Guilherme Santos do Prado](https://github.com/Guilherme-Prado10.png?size=100)](https://github.com/Guilherme-Prado10) | [![José Luiz de Sá Neto](https://github.com/jose1777.png?size=100)](https://github.com/jose1777) |
 |:---:|:---:|:---:|:---:|:---:|
-| [Marília Sofia de França Silva](mailto:msfs2@cin.ufpe.br) | [João Victor Ambe Carneiro](mailto:jvac2@cin.ufpe.br) | [Igor Malta Marinho](mailto:imm3@cin.ufpe.br) | [Guilherme Santos do Prado](mailto:gsp4@cin.ufpe.br) | [José Luiz de Sá Neto](mailto:jlsn2@cin.ufpe.br) |
+| **Marília Sofia de França Silva**<br> `msfs2@cin.ufpe.br` | **João Victor Ambe Carneiro**<br> `jvac2@cin.ufpe.br` | **Igor Malta Marinho**<br> `imm3@cin.ufpe.br` | **Guilherme Santos do Prado**<br> `gsp4@cin.ufpe.br` | **José Luiz de Sá Neto**<br> `jlsn2@cin.ufpe.br` |
 
 ## Como executar
 1. Instale o [Python 3](https://www.python.org/downloads/).
