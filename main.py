@@ -86,6 +86,7 @@ def main():
                     interface.atualizar_contadores(
                         quantidades_coletadas, quantidades_necessarias
                     )
+                    interface.reiniciar_cronometro()
                     estado = ESTADO_JOGANDO
 
 
@@ -94,6 +95,7 @@ def main():
         if estado == ESTADO_JOGANDO:
             cao.atualizar(pygame.key.get_pressed(), dt)
             interface.atualizar_aviso(dt)
+            interface.atualizar_cronometro(dt)
             for item in itens:
                 if not item.coletado and cao.rect.colliderect(item.rect):
                     item.coletado = True
@@ -112,6 +114,7 @@ def main():
                 else:
                     estado = ESTADO_VITORIA 
                     interface.tocar_vitoria()
+                    interface.registrar_vitoria()
                     
         tela.fill(COR_FUNDO)
         cenario.desenhar(tela)

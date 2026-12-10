@@ -1,6 +1,7 @@
 """Carregamento e comportamento dos itens coletáveis."""
 
 import pygame
+import math
 
 from configuracoes import (
     CAMINHO_IMAGEM_BOLA,
@@ -35,7 +36,9 @@ class ItemColetavel:
 
     def desenhar(self, tela):
         if not self.coletado:
-            tela.blit(self.imagem, self.rect)
+            tempo = pygame.time.get_ticks() * 0.005
+            deslocamento_y = round(math.sin(tempo + self.rect.x * 0.02) * 3)
+            tela.blit(self.imagem, (self.rect.x, self.rect.y + deslocamento_y))
 
 
 def criar_itens():
