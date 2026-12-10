@@ -32,12 +32,19 @@ O jogo atende aos requisitos mínimos da disciplina:
 - **Registro por tipo:** o painel no topo da tela mostra quantos itens de cada tipo já foram coletados.
 - **Orientação a objetos:** o código é organizado nas classes `Cao`, `CaoCenario`, `ItemColetavel`, `Interface` e `Cenario`.
 
-Além do mínimo, o jogo tem menu inicial, tela de vitória com a opção de jogar de novo, cronômetro de partida com registro de melhor tempo, animação de caminhada do Byte, som de latido ao coletar um item, som de vitória e um aviso dos itens que ainda faltam quando o Byte chega à casinha antes de coletar tudo.
+Além do mínimo, o jogo tem menu inicial, tela de vitória com a opção de jogar de novo, itens que mudam de lugar durante a partida (eles piscam antes de pular para outro ponto do mapa), cronômetro de partida com registro de melhor tempo, animação de caminhada do Byte, som de latido ao coletar um item, som de vitória e um aviso dos itens que ainda faltam quando o Byte chega à casinha antes de coletar tudo.
 
 ## 📸 Capturas de tela
-| Menu inicial | Cruzando a ponte | Vitória |
-|---|---|---|
-| ![Menu inicial do jogo](docs/capturas/menu.png) | ![Byte cruzando a ponte com parte dos itens coletada](docs/capturas/ponte.png) | ![Tela de vitória com todos os itens coletados](docs/capturas/vitoria.png) |
+| Menu inicial | Começo da partida | Cruzando a ponte |
+|:---:|:---:|:---:|
+| ![Menu inicial do jogo](assets/capturas/menu.png) | ![Byte no começo da partida, com o cronômetro no painel](assets/capturas/inicio.png) | ![Byte cruzando a ponte com parte dos itens coletada](assets/capturas/ponte.png) |
+| **Passando atrás da árvore** | **Aviso dos itens que faltam** | **Vitória com tempo e recorde** |
+| ![Byte passando atrás de uma árvore](assets/capturas/escondido.png) | ![Aviso dos itens que ainda faltam na porta da casinha](assets/capturas/aviso.png) | ![Tela de vitória com o tempo e o recorde](assets/capturas/vitoria_tempo.png) |
+
+<p align="center">
+  <b>Novo recorde</b><br>
+  <img src="assets/capturas/novo%20recorde.png" alt="Tela de vitória mostrando um novo recorde" width="420"/>
+</p>
 
 ## Arquitetura do projeto
 Cada parte do jogo fica em um arquivo próprio, e o `main.py` junta tudo no loop principal. Os valores que podem mudar (tamanhos, posições, cores e caminhos de arquivos) ficam reunidos em `configuracoes.py`, para que não seja preciso procurar números soltos pelo código.
@@ -47,21 +54,21 @@ cao_e_ossos/
 ├── main.py            # cria a janela e os objetos e executa o loop principal
 ├── cao.py             # classe Cao: movimento, limites da tela e animação do Byte
 ├── cao_cenario.py     # classe CaoCenario: herda de Cao e acrescenta a colisão com o cenário
-├── objetos.py         # classe ItemColetavel e a função criar_itens
+├── objetos.py         # classe ItemColetavel e as funções que criam os itens e os mudam de lugar
 ├── casinha.py         # desenho da casinha e verificação da vitória
 ├── interface.py       # classe Interface: painel, contadores, cronômetro/recorde, menu, tela de vitória, avisos e sons
 ├── cenario.py         # classe Cenario: fundo, água animada, mapa de colisão e copas das árvores
 ├── configuracoes.py   # constantes do jogo
-└── assets/            # imagens e sons
+└── assets/            # imagens, sons e capturas de tela
 ```
 
 ### Funcionamento do loop principal
 A cada quadro, 60 vezes por segundo, o loop principal executa quatro etapas:
 1. **Eventos:** lê o teclado, os cliques e o botão de fechar a janela.
-2. **Atualização:** o Byte anda e testa a colisão com o cenário, e a água troca de quadro.
+2. **Atualização:** o Byte anda e testa a colisão com o cenário, a água troca de quadro, o cronômetro avança e os itens cujo tempo acabou pulam para outro lugar.
 3. **Verificação:** se o Byte encostou em um item, o contador daquele tipo aumenta. Se ele coletou tudo e entrou na porta, a partida termina em vitória.
 4. **Desenho:** fundo, casinha, itens, copas de trás, Byte, copas da frente e, por último, o painel.
-A partida tem três estados: **menu**, **jogando** e **vitória**. O botão "Jogar de novo", na tela de vitória, reinicia os contadores e volta para o estado jogando.
+A partida tem três estados: **menu**, **jogando** e **vitória**. O botão "Jogar de novo", na tela de vitória, reinicia os contadores e o cronômetro, sorteia novos lugares para os itens e volta para o estado jogando.
 
 ## Ferramentas, bibliotecas e frameworks
 | Ferramenta | Para que usamos | Por que escolhemos |
@@ -70,6 +77,7 @@ A partida tem três estados: **menu**, **jogando** e **vitória**. O botão "Jog
 | Pygame (pygame-ce) | Janela, desenho, teclado, sons e colisões | Voltada a jogos 2D e já traz as classes `Rect` e `Mask`, usadas na colisão. A versão pygame-ce é mantida pela comunidade do Pygame |
 | Git e GitHub | Guardar as versões do código e juntar o trabalho | Uso obrigatório na disciplina; cada pessoa trabalhou na sua branch |
 | VS Code | Escrever e executar o código | Gratuito e integrado ao Python e ao Git |
+| random (Python) | Sortear onde os itens aparecem e quanto tempo ficam em cada lugar | Já vem com o Python, sem precisar instalar nada |
 | Pillow | Preparar as imagens do cenário | Gera por código o mapa de colisão, os quadros da água e as copas das árvores |
 | Piskel | Desenhar e animar o sprite do Byte | Editor de pixel art gratuito, que roda no navegador |
 
@@ -79,14 +87,14 @@ A partida tem três estados: **menu**, **jogando** e **vitória**. O botão "Jog
 | [Igor](https://github.com/Igor-Marinho21) | Estrutura dos arquivos, configurações e a classe `Cao`, com movimento e limites da tela |
 | [Guilherme](https://github.com/Guilherme-Prado10) | Casinha (imagem, desenho e condição de vitória) e as imagens dos itens coletáveis |
 | [José](https://github.com/jose1777) | Classe `Interface` (painel, contadores, cronômetro com recorde, menu, som de coleta e tela de vitória) |
-| [Marília Sofia](https://github.com/msofiaf) | Byte animado, controle com WASD, sons de latido e de vitória, aviso dos itens que faltam e README |
+| [Marília Sofia](https://github.com/msofiaf) | Byte animado, controle com WASD, sons de latido e de vitória, aviso dos itens que faltam, itens que mudam de lugar e README |
 | [João Victor](https://github.com/ambec3) | Cenário do rio, água animada, colisão com o rio e as árvores e o Byte passando atrás das copas |
 
 ## Organização e comunicação interna
 - **Código:** repositório no GitHub, com uma branch por pessoa. Antes de começar a trabalhar, cada integrante puxava a versão atualizada da `main`, e as mudanças eram enviadas em commits pequenos, um por funcionalidade.
 - **Divisão por arquivos:** cada integrante ficou responsável por um ou mais arquivos, o que diminuiu os conflitos na hora de juntar o código.
 - **Acompanhamento:** a planilha de checkpoints da disciplina era atualizada antes de cada checkpoint, com o que foi feito, os próximos passos e as dificuldades.
-- **Comunicação:** [completar com o canal usado pela equipe, por exemplo grupo de WhatsApp ou Discord, e como eram as reuniões]
+- **Comunicação:** grupo no WhatsApp para os avisos do dia a dia e Discord para as conversas e para acompanhar o andamento do código.
 
 ## Conceitos da disciplina utilizados
 | Conceito | Onde usamos |
@@ -98,7 +106,7 @@ A partida tem três estados: **menu**, **jogando** e **vitória**. O botão "Jog
 | Listas | lista de itens e listas de quadros das animações do Byte e da água |
 | Dicionários | `quantidades_coletadas` e `quantidades_necessarias`, com a contagem de cada tipo de item |
 | Tuplas | posições, tamanhos e cores em `configuracoes.py` |
-| Funções e módulos | funções como `criar_itens` e `verificar_vitoria`, e um arquivo para cada parte do jogo |
+| Funções e módulos | funções como `criar_itens`, `mover_itens` e `verificar_vitoria`, um arquivo para cada parte do jogo e o módulo `random` para sortear os lugares dos itens |
 
 ## Desafios, erros e lições aprendidas
 
