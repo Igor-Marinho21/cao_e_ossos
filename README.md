@@ -4,8 +4,8 @@ Jogo 2D feito em Python com Pygame para o projeto da disciplina de **Introduçã
 
 O jogador controla o **Byte**, um cachorro, que precisa coletar quatro itens espalhados pelo mapa (osso, bola, coleira e comida) e depois entrar pela porta da casinha para vencer. No caminho, o Byte desvia do rio e das árvores e atravessa o rio pela ponte.
 
-## 👥 Equipe (Grupo 13)
-| [![Marília Sofia de França Silva](https://github.com/msofiaf.png?size=100)](https://github.com/msofiaf) | [![João Victor Ambe Carneiro](https://github.com/USUARIO_JOAO.png?size=100)](https://github.com/USUARIO_JOAO) | [![Igor Malta Marinho](https://github.com/Igor-Marinho21.png?size=100)](https://github.com/Igor-Marinho21) | [![Guilherme Santos do Prado](https://github.com/Guilherme-Prado10.png?size=100)](https://github.com/Guilherme-Prado10) | [![José Luiz de Sá Neto](https://github.com/jose1777.png?size=100)](https://github.com/jose1777) |
+## Equipe (Grupo 13)
+| [![Marília Sofia de França Silva](https://github.com/msofiaf.png?size=100)](https://github.com/msofiaf) | [![João Victor Ambe Carneiro](https://github.com/ambec3.png?size=100)](https://github.com/ambec3) | [![Igor Malta Marinho](https://github.com/Igor-Marinho21.png?size=100)](https://github.com/Igor-Marinho21) | [![Guilherme Santos do Prado](https://github.com/Guilherme-Prado10.png?size=100)](https://github.com/Guilherme-Prado10) | [![José Luiz de Sá Neto](https://github.com/jose1777.png?size=100)](https://github.com/jose1777) |
 |:---:|:---:|:---:|:---:|:---:|
 | [Marília Sofia de França Silva](mailto:msfs2@cin.ufpe.br) | [João Victor Ambe Carneiro](mailto:jvac2@cin.ufpe.br) | [Igor Malta Marinho](mailto:imm3@cin.ufpe.br) | [Guilherme Santos do Prado](mailto:gsp4@cin.ufpe.br) | [José Luiz de Sá Neto](mailto:jlsn2@cin.ufpe.br) |
 
@@ -39,7 +39,7 @@ Além do mínimo, o jogo tem menu inicial, tela de vitória com a opção de jog
 |---|---|---|
 | ![Menu inicial do jogo](docs/capturas/menu.png) | ![Byte cruzando a ponte com parte dos itens coletada](docs/capturas/ponte.png) | ![Tela de vitória com todos os itens coletados](docs/capturas/vitoria.png) |
 
-## 🏗️ Arquitetura do projeto
+## Arquitetura do projeto
 Cada parte do jogo fica em um arquivo próprio, e o `main.py` junta tudo no loop principal. Os valores que podem mudar (tamanhos, posições, cores e caminhos de arquivos) ficam reunidos em `configuracoes.py`, para que não seja preciso procurar números soltos pelo código.
 
 ```
@@ -63,7 +63,7 @@ A cada quadro, 60 vezes por segundo, o loop principal executa quatro etapas:
 4. **Desenho:** fundo, casinha, itens, copas de trás, Byte, copas da frente e, por último, o painel.
 A partida tem três estados: **menu**, **jogando** e **vitória**. O botão "Jogar de novo", na tela de vitória, reinicia os contadores e volta para o estado jogando.
 
-## 🛠️ Ferramentas, bibliotecas e frameworks
+## Ferramentas, bibliotecas e frameworks
 | Ferramenta | Para que usamos | Por que escolhemos |
 |---|---|---|
 | Python 3 | Linguagem de todo o projeto | Exigida pela disciplina e de fácil leitura |
@@ -73,22 +73,22 @@ A partida tem três estados: **menu**, **jogando** e **vitória**. O botão "Jog
 | Pillow | Preparar as imagens do cenário | Gera por código o mapa de colisão, os quadros da água e as copas das árvores |
 | Piskel | Desenhar e animar o sprite do Byte | Editor de pixel art gratuito, que roda no navegador |
 
-## 🧩 Divisão do trabalho
+## Divisão do trabalho
 | Integrante | O que fez |
 |---|---|
 | [Igor](https://github.com/Igor-Marinho21) | Estrutura dos arquivos, configurações e a classe `Cao`, com movimento e limites da tela |
 | [Guilherme](https://github.com/Guilherme-Prado10) | Casinha (imagem, desenho e condição de vitória) e as imagens dos itens coletáveis |
 | [José](https://github.com/jose1777) | Classe `Interface`, com painel, contadores, menu, som de coleta e tela de vitória |
 | [Marília Sofia](https://github.com/msofiaf) | Byte animado, controle com WASD, sons de latido e de vitória, aviso dos itens que faltam e README |
-| [João Victor](https://github.com/USUARIO_JOAO) | Cenário do rio, água animada, colisão com o rio e as árvores e o Byte passando atrás das copas |
+| [João Victor](https://github.com/ambec3) | Cenário do rio, água animada, colisão com o rio e as árvores e o Byte passando atrás das copas |
 
-## 🗂️ Organização e comunicação interna
+## Organização e comunicação interna
 - **Código:** repositório no GitHub, com uma branch por pessoa. Antes de começar a trabalhar, cada integrante puxava a versão atualizada da `main`, e as mudanças eram enviadas em commits pequenos, um por funcionalidade.
 - **Divisão por arquivos:** cada integrante ficou responsável por um ou mais arquivos, o que diminuiu os conflitos na hora de juntar o código.
 - **Acompanhamento:** a planilha de checkpoints da disciplina era atualizada antes de cada checkpoint, com o que foi feito, os próximos passos e as dificuldades.
 - **Comunicação:** [completar com o canal usado pela equipe, por exemplo grupo de WhatsApp ou Discord, e como eram as reuniões]
 
-## 📚 Conceitos da disciplina utilizados
+## Conceitos da disciplina utilizados
 | Conceito | Onde usamos |
 |---|---|
 | Classes e objetos | `Cao`, `ItemColetavel`, `Interface` e `Cenario` |
@@ -100,7 +100,7 @@ A partida tem três estados: **menu**, **jogando** e **vitória**. O botão "Jog
 | Tuplas | posições, tamanhos e cores em `configuracoes.py` |
 | Funções e módulos | funções como `criar_itens` e `verificar_vitoria`, e um arquivo para cada parte do jogo |
 
-## 🧗 Desafios, erros e lições aprendidas
+## Desafios, erros e lições aprendidas
 
 ### Qual foi o maior erro cometido durante o projeto? Como lidamos com ele?
 O maior erro foi trabalhar em versões desatualizadas do código. Algumas branches ficaram para trás da `main`, e mais de uma pessoa mexeu no mesmo arquivo ao mesmo tempo. Na hora de juntar, isso gerou conflito no `configuracoes.py`. Resolvemos o conflito linha por linha e combinamos três regras: puxar a `main` antes de começar, conferir a branch antes de cada commit e decidir antes quem mexe em cada arquivo.
