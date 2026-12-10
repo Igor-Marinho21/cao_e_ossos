@@ -21,7 +21,7 @@ from configuracoes import (
     TOTAL_OSSOS,
 )
 from interface import Interface
-from objetos import criar_itens_cenario
+from objetos import criar_itens_cenario, mover_itens, sortear_lugares
 
 def main():
     pygame.init()
@@ -37,6 +37,7 @@ def main():
     casinha.rect = pygame.Rect(POSICAO_CASINHA_CENARIO, TAMANHO_CASINHA_CENARIO)
     casinha.rect_entrada = pygame.Rect(AREA_ENTRADA_CASINHA_CENARIO)
     itens = criar_itens_cenario()
+    sortear_lugares(itens)
 
     quantidades_coletadas = {"osso": 0, "bola": 0, "coleira": 0, "comida": 0}
     quantidades_necessarias = {
@@ -81,6 +82,7 @@ def main():
                     cao = CaoCenario(POSICAO_INICIAL_CAO_CENARIO, cenario)
                     for item in itens:
                         item.coletado = False
+                        sortear_lugares(itens)
                     for tipo in quantidades_coletadas:
                         quantidades_coletadas[tipo] = 0
                     interface.atualizar_contadores(
@@ -88,11 +90,12 @@ def main():
                     )
                     estado = ESTADO_JOGANDO
 
-
         dt = relogio.tick(FPS) / 1000
+        dt = min(dt, 0.05) 
         cenario.atualizar(dt)
         if estado == ESTADO_JOGANDO:
             cao.atualizar(pygame.key.get_pressed(), dt)
+            mover_itens(itens, cao.rect, dt)
             interface.atualizar_aviso(dt)
             for item in itens:
                 if not item.coletado and cao.rect.colliderect(item.rect):

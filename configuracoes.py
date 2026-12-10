@@ -121,3 +121,16 @@ POSICAO_COMIDA_CENARIO = (622, 544)
 TAMANHO_CASINHA_CENARIO = (76, 99)
 POSICAO_CASINHA_CENARIO = (724, 501)
 AREA_ENTRADA_CASINHA_CENARIO = (748, 557, 27, 43)
+
+# lugares onde os itens podem aparecer (centro de cada item, na tela).
+# todos foram conferidos: nao ficam na agua, embaixo das copas nem na casinha
+LUGARES_ITENS_CENARIO = (
+    (49, 261), (60, 120), (140, 165), (255, 140), (250, 300),
+    (190, 370), (430, 330), (560, 305), (690, 230), (740, 370),
+    (640, 420), (500, 430), (560, 520), (465, 560), (300, 565),
+)
+
+# quanto tempo (em segundos) cada item fica num lugar antes de pular pra outro,
+# e quanto tempo antes de pular ele comeca a piscar
+TEMPO_ITEM_NO_LUGAR = 12.0
+TEMPO_PISCANDO = 1.5
